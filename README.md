@@ -1,11 +1,8 @@
-## 🤖 Offline RAG Document Assistant for Technical Documentation Analysis
-AI-powered document assistant built with Python, FastAPI, Redis, Jina Embeddings, and Mistral-7B for semantic search and contextual question answering using Retrieval-Augmented Generation (RAG).
-## 🤖 Offline-RAG-Document-Assistant for Technical Documentation Analysis
+# 🤖 Offline RAG Document Assistant
 
-An AI-powered document assistant that enables semantic search and contextual question answering over technical documentation using Retrieval-Augmented Generation (RAG).
+An AI-powered document assistant built with Python, FastAPI, Redis Vector Search, Jina Embeddings, TinyBERT reranking, and Mistral-7B for semantic document retrieval and contextual question answering using Retrieval-Augmented Generation (RAG).
 
-The application combines modern embedding models, vector search, reranking, and Large Language Models (LLMs) to provide accurate and context-aware responses from technical documents.
-
+The application combines embedding models, vector search, neural reranking, and Large Language Models (LLMs) to generate accurate, context-aware responses grounded in technical documents.
 ---
 
 ## 📌 Overview
@@ -32,7 +29,7 @@ No proprietary company code, confidential documents, or private datasets are inc
 - 🧠 Context-aware question answering
 - ⚡ Fast vector similarity search
 - 🤖 Mistral-7B powered responses
-- 📚 Redis Vector Database
+- 📚 Redis Vector Database with RediSearch
 - 🎯 TinyBERT reranking
 - 🌐 REST API using FastAPI
 
@@ -156,6 +153,7 @@ uvicorn corebot.main:app --reload
 - Vector Similarity Search
 - Technical Documentation Knowledge Base
 - AI-powered Question Answering
+- Neural document reranking
 
 ---
 
@@ -164,7 +162,7 @@ uvicorn corebot.main:app --reload
 - Technical Documentation Knowledge Base
 - AI-powered Document Assistant
 - Technical documentation search and support
-- Networking and engineering document analysis
+- Technical and engineering document analysis
 - Research Assistance
 
 ---
