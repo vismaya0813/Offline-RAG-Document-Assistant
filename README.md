@@ -1,6 +1,6 @@
-# AI-RAG-Document-Assistant
+## 🤖 Offline RAG Document Assistant for Technical Documentation Analysis
 AI-powered document assistant built with Python, FastAPI, Redis, Jina Embeddings, and Mistral-7B for semantic search and contextual question answering using Retrieval-Augmented Generation (RAG).
-## 🤖 Gen-AI Chatbot for Technical Documentation Analysis
+## 🤖 Offline-RAG-Document-Assistant for Technical Documentation Analysis
 
 An AI-powered document assistant that enables semantic search and contextual question answering over technical documentation using Retrieval-Augmented Generation (RAG).
 
@@ -81,7 +81,7 @@ Generated Response
 ## 📂 Project Structure
 
 ```
-Gen-AI-Chat-bot/
+Offline-RAG-Document-Assistant/
 ├── corebot/
 │   ├── rag_bot.py
 │   ├── data/
@@ -119,14 +119,14 @@ Gen-AI-Chat-bot/
 ### Clone the repository
 
 ```bash
-git clone https://github.com/vismaya0813/Gen-AI-Chat-bot.git
+git clone https://github.com/vismaya0813/Offline-RAG-Document-Assistant.git
 
 ```
 
 ### Navigate to the project
 
 ```bash
-cd Gen-AI-Chat-bot
+cd Offline-RAG-Document-Assistant
 ```
 
 ### Install dependencies
