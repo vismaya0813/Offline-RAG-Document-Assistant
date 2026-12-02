@@ -1,0 +1,93 @@
+# Use a slim Python base image
+FROM python:3.11-slim-bullseye
+
+# Set working directory
+WORKDIR /app
+
+# Install required system dependencies with retries and --fix-missing
+RUN apt-get update || true && \
+    apt-get install -y --no-install-recommends \
+    build-essential \
+    gcc \
+    g++ \
+    cmake \
+    git \
+    wget \
+    curl \
+    pkg-config \
+    libopenblas-dev \
+    liblapack-dev \
+    libc6-dev \
+    libstdc++6 \
+    libgomp1 \
+    libffi-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Optional but recommended: upgrade pip
+RUN pip install --upgrade pip
+
+# Environment for llama-cpp-python build
+ENV CMAKE_ARGS="-DCMAKE_CXX_FLAGS='-pthread' -DCMAKE_C_FLAGS='-pthread'"
+ENV CC=gcc
+ENV CXX=g++
+
+# Install llama-cpp-python with server (CPU wheel)
+RUN pip install --no-cache-dir --force-reinstall \
+    llama-cpp-python[server] \
+    --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+
+# Copy config file
+COPY llama_server_cpu.cfg /app/llama_server_cpu.cfg
+
+# Expose the default port for the llama-cpp-python server
+EXPOSE 8000
+
+# Command to run the server when the container starts
+CMD ["python3", "-m", "llama_cpp.server", "--config", "/app/llama_server_cpu.cfg"]
+# Use a slim Python base image
+FROM python:3.11-slim-bullseye
+
+# Set working directory
+WORKDIR /app
+
+# Install required system dependencies with retries and --fix-missing
+RUN apt-get update || true && \
+    apt-get install -y --no-install-recommends \
+    build-essential \
+    gcc \
+    g++ \
+    cmake \
+    git \
+    wget \
+    curl \
+    pkg-config \
+    libopenblas-dev \
+    liblapack-dev \
+    libc6-dev \
+    libstdc++6 \
+    libgomp1 \
+    libffi-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Optional but recommended: upgrade pip
+RUN pip install --upgrade pip
+
+# Environment for llama-cpp-python build
+ENV CMAKE_ARGS="-DCMAKE_CXX_FLAGS='-pthread' -DCMAKE_C_FLAGS='-pthread'"
+ENV CC=gcc
+ENV CXX=g++
+
+# Install llama-cpp-python with server (CPU wheel)
+RUN pip install --no-cache-dir --force-reinstall \
+    llama-cpp-python[server] \
+    --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+
+# Copy config file
+COPY llama_server_cpu.cfg /app/llama_server_cpu.cfg
+
+# Expose the default port for the llama-cpp-python server
+EXPOSE 8000
+
+# Command to run the server when the container starts
+CMD ["python3", "-m", "llama_cpp.server", "--config", "/app/llama_server_cpu.cfg"]
+

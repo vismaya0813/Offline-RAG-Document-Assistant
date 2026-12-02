@@ -1,0 +1,14 @@
+{
+    "embedding_v1" : {
+        "index_name" : "embeddings-index-v1",
+        "embedding_path" : "data/data_embedding_complete_full_docs_newformat_1117_redis.csv",
+        "vector_dim" : 1536,
+        "prefix" : "doc_online"
+    },
+    "embedding_v2" : {
+        "index_name" : "embeddings-index-v2",
+        "embedding_path" : "data/data_offline_embedding_complete_full_docs_newformat_03_27_test_full_gpt_redis.csv",
+        "vector_dim" : 768,
+        "prefix" : "doc_offline"
+    }
+}

@@ -1,0 +1,129 @@
+networks:
+  app-network:
+
+services:
+  vector-db:
+    image: redis/redis-stack:latest
+    ports:
+      - 6379:6379
+      - 8001:8001
+    environment:
+      - REDIS_ARGS=/usr/local/etc/redis/redis.conf
+    volumes:
+      - vector-db:/data
+      - ./database/redis.conf:/usr/local/etc/redis/redis.conf
+    #command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-h", "localhost", "-p", "6379", "ping"]
+      interval: 2s
+      timeout: 1m30s
+      retries: 5
+      start_period: 5s
+    networks:
+      - app-network
+
+  data-loader:
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    depends_on:
+      vector-db:
+        condition: service_healthy
+    volumes:
+      - ./database/data:/app/data
+    environment:
+      - REDIS_HOST=vector-db
+      - REDIS_PORT=6379
+    networks:
+      - app-network
+    command: ["python", "/app/load_data.py"]
+
+  # Due to how the llama‑cpp‑python server handles multiple models, 
+  # only one model is loaded at a time, and switching models triggers an unload/reload cycle
+  llama-llm-server:
+    build:
+      context: ./llm/llama
+      dockerfile: ${DOCKERFILE}
+    image: llama-cpp-server-llm:${TARGET}
+    container_name: llama-cpp-server-llm
+    ports:
+      - "8010:8000"
+    ulimits:
+      memlock: -1
+    volumes:
+      - ./llm/llama/models:/app/models
+      - ./llm/llama/llama_server_cpu_llm.cfg:/app/llama_server_cpu.cfg:ro
+
+    environment:
+      - LLAMA_USE_CUDA=false   # <-- added for CPU mode
+
+  # commented GPU reservation for CPU mode only
+
+  #  deploy:
+  #    resources:
+  #      reservations:
+  #        devices:
+  #          - driver: nvidia
+  #            capabilities: [gpu]
+    networks:
+      - app-network
+
+  llama-embedding-server:
+    build:
+      context: ./llm/llama
+      dockerfile: ${DOCKERFILE}
+    image: llama-cpp-server-embedding:${TARGET}
+    container_name: llama-cpp-server-embedding
+    ports:
+      - "8011:8000"
+    ulimits:
+      memlock: -1
+    volumes:
+      - ./llm/llama/models:/app/models
+      - ./llm/llama/llama_server_cpu.cfg:/app/llama_server_cpu.cfg:ro
+
+    environment:
+      - LLAMA_USE_CUDA=false   # <-- added for CPU mode
+
+  # commented GPU reservation for CPU mode only
+
+  #  deploy:
+  #    resources:
+  #      reservations:
+  #        devices:
+  #          - driver: nvidia
+  #            capabilities: [gpu]
+    networks:
+      - app-network
+
+  corebot:
+    build:
+      context: ./corebot
+      dockerfile: Dockerfile
+    image: rag_document_assistant:dev
+    container_name: corebot
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./corebot/.env.dev
+    # depends_on:
+    #   vector-db:
+    #     condition: service_healthy
+    #   llama-llm-server:
+    #     condition: service_started
+    #   llama-embedding-server:
+    #     condition: service_started
+    # environment:
+    #   - VECTOR_DB_URL=redis://vector-db:6379/0
+    #   - LLAMA_LLM_SERVER_URL=http://llama-cpp-server-llm:8000
+    #   - LLAMA_EMBEDDING_SERVER_URL=http://llama-cpp-server-embedding:8000
+    #environment:
+    #  - ENV_FILE=/app/.env.dev
+      
+
+    networks:
+      - app-network
+
+
+volumes:
+  vector-db:

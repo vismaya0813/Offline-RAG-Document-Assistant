@@ -1,0 +1,105 @@
+CLI Command Line Interface
+
+DDM Digital Diagnostics Monitoring
+EPP Enhanced Port Performance
+PTP Precision Time Protocol
+MDIX Media Dependent Interface with Crossover
+NMS Network Management Station
+EEE Energy Efficient Ethernet
+TDR Time Domain Reflectometry
+WTR Wait to restore
+WTS Wait to shutdown
+LPS Learned Port Security
+QoS Quality of Service
+LM Link Monitoring
+LFP Link Fault Propagation
+MACsec MAC Security Overview
+MKA MACsec Key Agreement
+PSK Pre-Shared Key
+EAP Extensible Authentication Protocol
+SA Secure Associations
+SAK Secure Association Key
+UDLD UniDirectional Link Detection
+NI Network Interface
+LAP Link Aggregate Ports
+VC Virtual Chassis
+UNP Universal Network Profile
+VPAs VLAN port associations
+VPA VLAN port associations
+VID VLAN identification
+CIST Common and Internal Spanning Tree
+PVLAN Private VLAN
+ISF Ingress Source Filtering
+HA High availability
+HAVLAN High availability VLANs
+STP Spanning Tree Algorithm and Protocol
+STP 802.1D Spanning Tree Algorithm
+RSTP 802.1w Rapid Spanning Tree Algorithm and Protocol
+MSTP 802.1Q Multiple Spanning Tree Algorithm and Protocol
+MST Multiple Spanning Tree
+CST Common Spanning Tree
+MSTI Multiple Spanning Tree Instances
+BPDU Bridge Protocol Data Units
+BPDUs Bridge Protocol Data Units
+TCN Topology Change Notification
+TC Topology Change
+PVST Per Vlan Spanning Tree
+PVST+ Per Vlan Spanning Tree
+LACP Link Aggregation Control Protocol
+SPBM Shortest Path Bridging MAC
+PBB Provider Backbone Bridge
+IS-IS System-toIntermediate System
+BEB Backbone Edge Bridges
+BCB Backbone Core Bridges
+VM Virtual Machine
+ECT Equal Cost Tree
+BVLAN Backbone VLAN
+SPF Shortest path first
+LSP Link state PDU 
+MTU Maximum transmission unit
+SAP Service access point
+SPT Shortest path tree
+PBBN Provider Backbone Bridge Network
+MDT Multicast distribution tree
+SDP Service Distribution Point
+RFP Remote Fault Propagation
+CVLAN Customer VLAN
+VRF Virtual Routing and Forwarding
+GRM Global Route Manager
+MEP Maintenance End Point
+CCM Continuity Check Message
+MA Maintenance Association
+DIS Designated Intermediate System
+LBD Loopback Detection
+VP Virtual Private
+VFI Virtual Forwarding Instance
+ISID Initiator session identifier
+DHL Dual-Home Link
+MVRP Multiple VLAN Registration Protocol
+RPL Ring Protection Link
+ERP Ethernet Ring Protection
+ERPv2 Ethernet Ring Protection Version 2
+APS Automatic Protection Switching
+BPR Blocked Port Reference
+CCM Continuity Check Messages
+MEG Management Entity Group
+SVLAN Service VLAN
+IPMS IP multicast switching
+NNI Network Network Interface
+UNI User Network Interface
+MRP Media Redundancy Protocol
+MRM Media Redundancy Manager
+MRC Media Redundancy Clients
+MRA Media Redundancy Auto-manager
+MIM Media Redundancy Interconnection Manager
+MIC Media Redundancy Interconnection Client
+MPLS Multiprotocol Label Switching
+VPLS Virtual Private LAN Service
+LDP Label Distribution Protocol
+LSR Label Switching Routers
+LSPs Label Switched Paths
+LER Label Edge Router
+VPN Virtual Private Networks
+VPWS Virtual Private Wire Service
+VPLS Virtual Private LAN Service
+FEC Forwarding Equivalence Class

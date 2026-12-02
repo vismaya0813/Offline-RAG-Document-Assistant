@@ -1,0 +1,59 @@
+# Stage 1: Build llama-cpp-python with CUDA support
+FROM nvidia/cuda:12.2.0-devel-ubuntu22.04 AS builder
+
+ENV DEBIAN_FRONTEND=noninteractive
+WORKDIR /app
+
+# Install build tools and Python
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    git \
+    python3 \
+    python3-pip \
+    python3-venv \
+    python3-dev \
+    curl \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create virtual environment
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Symlink libcuda.so.1 to libcuda.so using the stub
+RUN ln -s /usr/local/cuda/lib64/stubs/libcuda.so /usr/lib/x86_64-linux-gnu/libcuda.so && \
+    ln -s /usr/local/cuda/lib64/stubs/libcuda.so /usr/lib/x86_64-linux-gnu/libcuda.so.1
+
+# Make sure we use the CUDA stubs for linking
+ENV LD_LIBRARY_PATH=/usr/local/cuda/lib64/stubs:${LD_LIBRARY_PATH}
+
+# Install llama-cpp-python with CUDA support
+RUN pip install --upgrade pip && \
+     CMAKE_ARGS="-DGGML_CUDA=on" FORCE_CMAKE=1 pip install llama-cpp-python[server]
+
+# Stage 2: Runtime-only image
+FROM nvidia/cuda:12.2.0-runtime-ubuntu22.04
+
+# Minimal Python runtime
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    python3-venv \
+    libstdc++6 \
+    ca-certificates \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy virtualenv from builder
+COPY --from=builder /opt/venv /opt/venv
+ENV PATH="/opt/venv/bin:$PATH"
+# Working directory
+
+COPY llama_server.cfg /app/llama_server.cfg
+
+# Expose default port
+EXPOSE 8000
+
+# Run llama-cpp Python server
+ENTRYPOINT ["python", "-m", "llama_cpp.server"]
+CMD ["--config", "/app/llama_server.cfg"]
